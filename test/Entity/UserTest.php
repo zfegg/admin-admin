@@ -32,6 +32,7 @@ class UserTest extends AbstractActionTestCase
         $role1 = $this->initTestRole('test1');
         $role2 = $this->initTestRole('test2');
         $data = [
+            'username' => 'test',
             'email' => 'test@test.com',
             'password' => '123123',
             'real_name' => 'Test',
@@ -51,6 +52,7 @@ class UserTest extends AbstractActionTestCase
         $this->removeTestUser();
         $role = $this->initTestRole();
         $data = [
+            'username' => 'test',
             'email' => 'test@test.com',
             'password' => '123123',
             'real_name' => 'test',

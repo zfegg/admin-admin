@@ -24,6 +24,7 @@ class UserControllerTest extends AbstractActionTestCase
         $role = $this->initTestRole();
         $role2 = $this->initTestRole('test2');
         $data = [
+            'username' => 'test',
             'email' => 'test@test.com',
             'password' => '123123',
             'real_name' => 'Test',

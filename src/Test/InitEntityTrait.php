@@ -72,12 +72,19 @@ trait InitEntityTrait
     public function initTestUser(array $details = []): User
     {
         $data = $details + [
+            'username' => 'test',
             'email' => 'test@test.com',
             'password' => password_hash('123123', PASSWORD_DEFAULT),
             'real_name' => 'Test',
             'admin' => false,
             'status' => 1,
         ];
+        if (! isset($details['username']) || $details['username'] === '') {
+            $email = (string) ($data['email'] ?? '');
+            $data['username'] = $email !== '' && str_contains($email, '@')
+                ? strstr($email, '@', true)
+                : 'test';
+        }
 
         $em = $this->container->get(EntityManagerInterface::class);
         $serializer = $this->container->get(Serializer::class);

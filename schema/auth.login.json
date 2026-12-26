@@ -1,15 +1,15 @@
 {
   "type": "object",
   "properties": {
-    "email": {
+    "account": {
       "type": "string",
-      "format": "email"
+      "minLength": 1
     },
     "password": {
       "type": "string",
       "minLength": 6
     }
   },
-  "required": ["email", "password"],
+  "required": ["account", "password"],
   "additionalProperties": false
 }

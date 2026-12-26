@@ -1,10 +1,19 @@
 {
   "type": "object",
   "properties": {
-    "email": {
+    "username": {
       "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "email": {
+      "type": ["string", "null"],
       "maxLength": 128,
       "format": "email"
+    },
+    "mobile": {
+      "type": ["string", "null"],
+      "maxLength": 32
     },
     "real_name": {
       "type": "string",
@@ -33,6 +42,6 @@
       "type": "boolean"
     }
   },
-  "required": ["email", "real_name", "roles", "password", "status", "admin"],
+  "required": ["username", "real_name", "roles", "password", "status", "admin"],
   "additionalProperties": false
 }

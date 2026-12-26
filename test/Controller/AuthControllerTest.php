@@ -24,7 +24,7 @@ class AuthControllerTest extends AbstractActionTestCase
         $this->removeTestUser();
         $user = $this->initTestUser();
 
-        $response = $this->post('/api/auth/login', ['email' => $user->getEmail(), 'password' => '123123'])
+        $response = $this->post('/api/auth/login', ['account' => $user->getEmail(), 'password' => '123123'])
             ->assertCookie(self::SESS_COOKIE)
             ->assertNoContent();
 

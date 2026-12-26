@@ -23,7 +23,7 @@ class UserLoginHandlerTest extends AbstractActionTestCase
         $user = $this->initTestUser();
         Utils::initSession($user->getId());
 
-        $this->post('/api/auth/login', ['email' => $user->getEmail(), 'password' => '123123'])
+        $this->post('/api/auth/login', ['account' => $user->getEmail(), 'password' => '123123'])
             ->assertCookie('PHPSESSION')
             ->assertNoContent();
     }

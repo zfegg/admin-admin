@@ -23,6 +23,8 @@ use Zfegg\Admin\Admin\Repository\Users;
  */
 #[ORM\Table('admin_users')]
 #[ORM\UniqueConstraint('email', ['email'])]
+#[ORM\UniqueConstraint('username', ['username'])]
+#[ORM\UniqueConstraint('mobile', ['mobile'])]
 #[ORM\Entity(Users::class)]
 class User implements UserInterface
 {
@@ -43,6 +45,24 @@ class User implements UserInterface
      */
     #[ORM\Column("email", "string", 255, nullable: true)]
     private ?string $email = null;
+
+    #[ORM\Column("username", "string", 64)]
+    private string $username = '';
+
+    #[ORM\Column("mobile", "string", 32, nullable: true)]
+    private ?string $mobile = null;
+
+    #[ORM\Column("last_login_ip", "string", 45, nullable: true)]
+    private ?string $lastLoginIp = null;
+
+    #[ORM\Column("last_login_at", "datetime", nullable: true)]
+    private ?\DateTime $lastLoginAt = null;
+
+    #[ORM\Column("totp_secret", "string", 255, nullable: true)]
+    private ?string $totpSecret = null;
+
+    #[ORM\Column("totp_enabled_at", "datetime", nullable: true)]
+    private ?\DateTime $totpEnabledAt = null;
 
     /**
      *
@@ -123,7 +143,10 @@ class User implements UserInterface
     private static array $defaultContext = [
         'attributes' => [
             'realName',
+            'username',
             'email',
+            'mobile',
+            'totpEnabled',
             'avatar',
             'admin',
             'mapConfig',
@@ -190,7 +213,78 @@ class User implements UserInterface
 
     public function setEmail(?string $email): void
     {
-        $this->email = $email;
+        $this->email = $email === '' ? null : $email;
+    }
+
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+
+    public function setUsername(string $username): void
+    {
+        $this->username = $username;
+    }
+
+    public function getMobile(): ?string
+    {
+        return $this->mobile;
+    }
+
+    public function setMobile(?string $mobile): void
+    {
+        $this->mobile = $mobile === '' ? null : $mobile;
+    }
+
+    public function getLastLoginIp(): ?string
+    {
+        return $this->lastLoginIp;
+    }
+
+    public function setLastLoginIp(?string $lastLoginIp): void
+    {
+        $this->lastLoginIp = $lastLoginIp;
+    }
+
+    public function getLastLoginAt(): ?\DateTime
+    {
+        return $this->lastLoginAt;
+    }
+
+    public function setLastLoginAt(?\DateTime $lastLoginAt): void
+    {
+        $this->lastLoginAt = $lastLoginAt;
+    }
+
+    public function getTotpSecret(): ?string
+    {
+        return $this->totpSecret;
+    }
+
+    public function setTotpSecret(?string $totpSecret): void
+    {
+        $this->totpSecret = $totpSecret;
+    }
+
+    public function getTotpEnabledAt(): ?\DateTime
+    {
+        return $this->totpEnabledAt;
+    }
+
+    public function setTotpEnabledAt(?\DateTime $totpEnabledAt): void
+    {
+        $this->totpEnabledAt = $totpEnabledAt;
+    }
+
+    public function isTotpEnabled(): bool
+    {
+        return $this->totpEnabledAt !== null && $this->totpSecret !== null;
+    }
+
+    public function clearTotp(): void
+    {
+        $this->totpSecret = null;
+        $this->totpEnabledAt = null;
     }
 
     public function getPassword(): ?string

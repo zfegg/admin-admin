@@ -16,6 +16,7 @@ use Symfony\Component\Serializer\SerializerInterface;
 use Zfegg\Admin\Admin\Authorization\GateInterface;
 use Zfegg\Admin\Admin\Entity\User;
 use Zfegg\Admin\Admin\Response\ProblemResponseFactoryInterface;
+use Zfegg\Admin\Admin\TotpService;
 use Zfegg\ContentValidation\ContentValidationMiddleware;
 use Zfegg\PsrMvc\Attribute\FromBody;
 use Zfegg\PsrMvc\Attribute\HttpGet;
@@ -37,17 +38,20 @@ class UserController
     private SerializerInterface $serializer;
     private ProblemResponseFactoryInterface $responseFactory;
     private GateInterface $gate;
+    private TotpService $totp;
 
     public function __construct(
         EntityManagerInterface $em,
         SerializerInterface $serializer,
         ProblemResponseFactoryInterface $responseFactory,
-        GateInterface $gate
+        GateInterface $gate,
+        TotpService $totp
     ) {
         $this->em = $em;
         $this->serializer = $serializer;
         $this->responseFactory = $responseFactory;
         $this->gate = $gate;
+        $this->totp = $totp;
     }
 
 
@@ -80,6 +84,8 @@ class UserController
             '',
             User::getDefaultContext(),
         );
+        $output['totp_required'] = $this->totp->totpRequired();
+
         return new JsonResponse($output);
     }
 

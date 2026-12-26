@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "password": {
+      "type": "string",
+      "minLength": 6
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[0-9]{6}$"
+    }
+  },
+  "required": ["password", "code"],
+  "additionalProperties": false
+}

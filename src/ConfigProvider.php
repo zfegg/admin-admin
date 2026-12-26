@@ -33,7 +33,9 @@ class ConfigProvider
     {
         $userAttrs = [
             'id',
+            'username',
             'email',
+            'mobile',
             'realName',
             'status',
             'avatar',
@@ -67,10 +69,15 @@ class ConfigProvider
                     'serialization_context' => [
                         'attributes' => [
                             'id',
+                            'username',
                             'email',
+                            'mobile',
                             'realName',
                             'createdAt',
                             'updatedAt',
+                            'lastLoginAt',
+                            'lastLoginIp',
+                            'totpEnabled',
                             'status',
                             'avatar',
                             'admin',
@@ -82,6 +89,11 @@ class ConfigProvider
                     ]
                 ],
             ],
+            'admin' => [
+                'user_totp_required' => false,
+                'totp_issuer' => 'Admin',
+                'totp_label' => '{username}',
+            ],
             'menus' => [],
             'doctrine.orm-resources' => [
                 'UsersResource' => [
@@ -91,7 +103,13 @@ class ConfigProvider
                         ],
                         'kendo_query_filter' => [
                             'fields' => [
+                                'username' => [
+                                    'op' => ['eq', 'startswith', 'contains'],
+                                ],
                                 'email' => [
+                                    'op' => ['eq', 'startswith', 'contains'],
+                                ],
+                                'mobile' => [
                                     'op' => ['eq', 'startswith', 'contains'],
                                 ],
                                 'real_name' => [
@@ -133,6 +151,7 @@ class ConfigProvider
                 Controller\RoleResource::class => Controller\RoleResourceFactory::class,
 //                Controller\UserBindingController::class => Controller\UserBindingControllerFactory::class,
                 Authentication::class => Factory\AuthenticationFactory::class,
+                TotpService::class => Factory\TotpServiceFactory::class,
                 Handler\MenuHandler::class => Handler\MenuHandlerFactory::class,
                 Authorization\Gate::class => Factory\GateFactory::class,
             ],

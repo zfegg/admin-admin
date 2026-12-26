@@ -29,7 +29,8 @@ class UserLoginHandler implements RequestHandlerInterface
         $data = $request->getParsedBody();
 
         /** @var User $user */
-        if (! $user = $this->users->validate($data['email'], $data['password'])) {
+        $account = $data['account'] ?? $data['email'] ?? '';
+        if (! $user = $this->users->validate($account, $data['password'])) {
             return $this->responseFactory->create('账号或密码错误');
         }
 
